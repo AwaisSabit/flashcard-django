@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Progress{% endblock %}{% block content %}
+<h1>Progress</h1>
+<div class="grid">
+<div class="card"><div class="stat">{{ stats.streak }}</div><div class="muted">Day streak</div></div>
+<div class="card"><div class="stat">{{ stats.reviewed_today }}</div><div class="muted">Reviewed today</div></div>
+<div class="card"><div class="stat">{{ stats.accuracy_percent }}%</div><div class="muted">Accuracy over {{ stats.total_reviews }} reviews</div></div>
+<div class="card"><div class="stat">{{ stats.mastery_percent }}%</div><div class="muted">Overall mastery</div></div>
+</div>
+<h2>By deck</h2><div class="panel"><table><tr><th>Deck</th><th>Cards</th><th>Due</th><th>Mastered</th><th>Mastery</th></tr>
+{% for row in decks %}<tr><td>{{ row.deck.name }}</td><td>{{ row.total }}</td><td>{{ row.due }}</td>
+<td>{{ row.mastered }}</td><td>{{ row.mastery_percent }}%</td></tr>{% empty %}<tr><td colspan="5">No decks yet.</td></tr>{% endfor %}
+</table></div>
+<h2>By topic</h2><div class="panel"><table><tr><th>Topic</th><th>Cards</th><th>Due</th><th>Mastered</th><th>Mastery</th></tr>
+{% for row in topics %}<tr><td>{{ row.topic }}</td><td>{{ row.total }}</td><td>{{ row.due }}</td>
+<td>{{ row.mastered }}</td><td>{{ row.mastery_percent }}%</td></tr>{% empty %}<tr><td colspan="5">No cards yet.</td></tr>{% endfor %}
+</table></div>{% endblock %}

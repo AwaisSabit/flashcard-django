@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Review{% endblock %}{% block content %}
+<h1>Review{% if deck %} — {{ deck.name }}{% endif %}</h1>
+{% if card %}<p class="muted">{{ remaining }} card{{ remaining|pluralize }} due. Deck: {{ card.deck.name }}
+{% if card.topic %} · {{ card.topic }}{% endif %}</p>
+<div class="panel"><h2>{{ card.question }}</h2>
+<button class="btn secondary" type="button" onclick="document.getElementById('answer').style.display='block'">Show answer</button>
+<div class="answer" id="answer"><p>{{ card.answer }}</p></div>
+<form method="post" action="{% url 'grade_card' card.pk %}">{% csrf_token %}
+{% if deck %}<input type="hidden" name="deck_pk" value="{{ deck.pk }}">{% endif %}
+<button class="btn again" name="grade" value="again" type="submit">Again</button>
+<button class="btn hard" name="grade" value="hard" type="submit">Hard</button>
+<button class="btn good" name="grade" value="good" type="submit">Good</button>
+<button class="btn easy" name="grade" value="easy" type="submit">Easy</button>
+</form></div>
+{% else %}<div class="panel"><h2>All caught up</h2><p>No cards are due right now. Come back tomorrow to keep your streak.</p>
+<p><a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a></p></div>{% endif %}{% endblock %}

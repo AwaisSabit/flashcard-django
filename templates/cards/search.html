@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Search cards{% endblock %}{% block content %}
+<h1>Search cards</h1>
+<form method="get"><input name="q" value="{{ query }}" placeholder="Search question, answer or tag">
+<select name="topic"><option value="">All topics</option>{% for t in topics %}
+<option value="{{ t }}"{% if t == topic %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<button class="btn" type="submit">Search</button></form>
+{% for card in cards %}<div class="card"><strong>{{ card.question }}</strong><p>{{ card.answer }}</p>
+<span class="badge">{{ card.deck.name }}</span>{% if card.topic %}<span class="badge">{{ card.topic }}</span>{% endif %}
+<span class="badge">Due {{ card.due_date }}</span></div>
+{% empty %}<div class="panel">No cards match your search.</div>{% endfor %}{% endblock %}
