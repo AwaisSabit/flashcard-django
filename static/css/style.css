@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f7f9;color:#1d2430}
+a{color:#2456a6;text-decoration:none}a:hover{text-decoration:underline}
+header{background:#1d3557;color:#fff;padding:14px 0}header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header a{color:#fff}.brand{font-weight:700;font-size:20px;margin-right:auto}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}main{padding:28px 0 48px}
+.card,.panel{background:#fff;border:1px solid #dde2ea;border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{font-size:30px;font-weight:700}.muted{color:#667085}.btn{display:inline-block;background:#2456a6;color:#fff;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;font-size:15px}
+.btn.secondary{background:#e8edf5;color:#1d2430}.btn.danger{background:#b42318}.btn.again{background:#b42318}.btn.hard{background:#b54708}.btn.good{background:#027a48}.btn.easy{background:#2456a6}
+input,textarea,select{width:100%;padding:9px;border:1px solid #c6cedb;border-radius:8px;margin:5px 0 14px;font:inherit}
+.badge{display:inline-block;background:#e8edf5;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+.bar{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:#027a48}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #e4e7ec}
+.flash{background:#ecfdf3;border:1px solid #a6f4c5;padding:11px 14px;border-radius:9px;margin:12px 0}
+.flash.error{background:#fef3f2;border-color:#fecdca}.answer{display:none;background:#f6f7f9;border-radius:9px;padding:15px;margin:15px 0}
+.logout{display:inline}.logout button{background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:0}
