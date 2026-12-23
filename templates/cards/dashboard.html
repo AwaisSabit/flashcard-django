@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+<div class="card"><div class="stat">{{ stats.due_today }}</div><div class="muted">Cards due</div></div>
+<div class="card"><div class="stat">{{ stats.reviewed_today }}</div><div class="muted">Reviewed today</div></div>
+<div class="card"><div class="stat">{{ stats.streak }}</div><div class="muted">Day streak</div></div>
+<div class="card"><div class="stat">{{ stats.mastery_percent }}%</div><div class="muted">Mastery ({{ stats.mastered }} of {{ stats.total_cards }})</div></div>
+<div class="card"><div class="stat">{{ stats.accuracy_percent }}%</div><div class="muted">Review accuracy</div></div>
+<div class="card"><div class="stat">{{ stats.total_decks }}</div><div class="muted">Decks</div></div>
+</div>
+<p><a class="btn" href="{% url 'review' %}">Start review</a> <a class="btn secondary" href="{% url 'deck_create' %}">New deck</a></p>
+<h2>Your decks</h2>
+{% for row in decks %}<div class="card"><a href="{% url 'deck_detail' row.deck.pk %}"><strong>{{ row.deck.name }}</strong></a>
+<span class="badge">{{ row.total }} cards</span><span class="badge">{{ row.due }} due</span>
+<div class="bar"><span style="width:{{ row.mastery_percent }}%"></span></div>
+<p class="muted">{{ row.mastery_percent }}% mastered</p></div>
+{% empty %}<div class="panel">No decks yet. Create one, or run the seed command for the Python concepts deck.</div>{% endfor %}
+{% endblock %}

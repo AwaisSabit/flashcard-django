@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Decks{% endblock %}{% block content %}
+<h1>Decks</h1><p><a class="btn" href="{% url 'deck_create' %}">New deck</a></p>
+{% for row in decks %}<div class="card"><a href="{% url 'deck_detail' row.deck.pk %}"><strong>{{ row.deck.name }}</strong></a>
+<p>{{ row.deck.description }}</p><span class="badge">{{ row.total }} cards</span><span class="badge">{{ row.due }} due</span>
+<span class="badge">{{ row.mastery_percent }}% mastered</span></div>
+{% empty %}<div class="panel">No decks yet.</div>{% endfor %}{% endblock %}
