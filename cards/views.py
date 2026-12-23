@@ -39,7 +39,7 @@ def deck_list(request):
 
 @login_required
 def deck_create(request):
-    form = DeckForm(request.POST or None)
+    form = DeckForm(request.POST or None, owner=request.user)
     if request.method == "POST" and form.is_valid():
         deck = form.save(commit=False)
         deck.owner = request.user
@@ -71,7 +71,7 @@ def deck_detail(request, pk):
 @login_required
 def deck_update(request, pk):
     deck = own_deck(request, pk)
-    form = DeckForm(request.POST or None, instance=deck)
+    form = DeckForm(request.POST or None, instance=deck, owner=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Deck updated.")
