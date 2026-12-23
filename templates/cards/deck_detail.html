@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ deck.name }}{% endblock %}{% block content %}
+<h1>{{ deck.name }}</h1><p>{{ deck.description }}</p>
+<p><a class="btn" href="{% url 'review_deck' deck.pk %}">Review due cards</a>
+<a class="btn secondary" href="{% url 'card_create' deck.pk %}">Add card</a>
+<a class="btn secondary" href="{% url 'deck_update' deck.pk %}">Edit deck</a>
+<a class="btn danger" href="{% url 'deck_delete' deck.pk %}">Delete deck</a></p>
+<form method="get"><input name="q" value="{{ query }}" placeholder="Search question, answer or tag">
+<select name="topic"><option value="">All topics</option>{% for t in topics %}
+<option value="{{ t }}"{% if t == topic %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<button class="btn secondary" type="submit">Filter</button></form>
+{% for card in cards %}<div class="card"><strong>{{ card.question }}</strong><p>{{ card.answer }}</p>
+{% if card.topic %}<span class="badge">{{ card.topic }}</span>{% endif %}
+{% for tag in card.tag_list %}<span class="badge">{{ tag }}</span>{% endfor %}
+<span class="badge">Due {{ card.due_date }}</span><span class="badge">Interval {{ card.interval_days }}d</span>
+<p><a href="{% url 'card_update' card.pk %}">Edit</a> · <a href="{% url 'card_delete' card.pk %}">Delete</a></p></div>
+{% empty %}<div class="panel">No cards match.</div>{% endfor %}{% endblock %}
